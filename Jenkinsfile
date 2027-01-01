@@ -1,7 +1,7 @@
 pipeline {
     agent any
     environment {
-        SONAR_HOME = tool "SonarQube-Scanner"
+        SONAR_HOME = tool "sonar-scanner"
     }
 
     stages {
@@ -13,7 +13,7 @@ pipeline {
 
         stage('Sonar Quality Check') {
             steps {
-                withSonarQubeEnv(credentialsId: 'sonar-token', installationName: 'SonarQube-Scanner') {
+                withSonarQubeEnv(credentialsId: 'sonar-token', installationName: 'sonar-scanner') {
                     sh "$SONAR_HOME/bin/sonar-scanner -Dsonar.projectName=tik-tak -Dsonar.projectKey=tik-tak"
                 }
             }
