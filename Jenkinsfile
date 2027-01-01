@@ -19,7 +19,7 @@ pipeline {
             steps {
                 withSonarQubeEnv(
                     installationName: 'sonar',
-                    credentialsId: 'sonar'
+                    credentialsId: 'sonar-token'
                 ) {
                     sh '''
                         "$SONAR_HOME/bin/sonar-scanner" \
