@@ -1,12 +1,4 @@
 #!/bin/bash
-sudo apt update -y
-sudo touch /etc/apt/keyrings/adoptium.asc
-sudo wget -O /etc/apt/keyrings/adoptium.asc https://packages.adoptium.net/artifactory/api/gpg/key/public
-echo "deb [signed-by=/etc/apt/keyrings/adoptium.asc] https://packages.adoptium.net/artifactory/deb $(awk -F= '/^VERSION_CODENAME/{print$2}' /etc/os-release) main" | sudo tee /etc/apt/sources.list.d/adoptium.list
-sudo apt update -y
-sudo apt install temurin-17-jdk -y
-/usr/bin/java --version
-
 sqp_45e8752e2f0636f18b67629a2243b9cc5a4e0c05
 # Install Trivy
 sudo apt-get install wget apt-transport-https gnupg lsb-release -y
