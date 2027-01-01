@@ -13,8 +13,8 @@ pipeline {
 
         stage('Sonar Quality Check') {
             steps {
-                withSonarQubeEnv(credentialsId: 'sonar-token', installationName: 'sonar-scanner') {
-                    sh "$SONAR_HOME/bin/sonar-scanner -Dsonar.projectName=tik-tak -Dsonar.projectKey=tik-tak"
+                withSonarQubeEnv(credentialsId: 'sonar'){
+                    sh ''' "$SONAR_HOME/bin/sonar-scanner -Dsonar.projectName=tik-tak -Dsonar.projectKey=tik-tak"
                 }
             }
         }
